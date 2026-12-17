@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://songiknowucan-dotcom.github.io/sitemap.xml
 Sitemap: https://songiknowucan-dotcom.github.io/wealth-calculator/sitemap.xml
