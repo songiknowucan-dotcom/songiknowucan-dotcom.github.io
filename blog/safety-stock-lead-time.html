@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Calculate Safety Stock When Supplier Lead Times Lie</title><meta name="description" content="Your supplier quoted 45 days; actual orders took 55–74. Here is the safety stock and reorder point formula that uses lead-time variance, with a worked example.">
+<link rel="canonical" href="https://songiknowucan-dotcom.github.io/blog/safety-stock-lead-time.html">
+<meta name="google-adsense-account" content="ca-pub-1669409135982699">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1669409135982699" crossorigin="anonymous"></script>
+<style>body{font-family:Georgia,serif;max-width:720px;margin:0 auto;padding:24px 20px 64px;line-height:1.7;color:#1a1a1a}h1,h2{font-family:-apple-system,Helvetica,Arial,sans-serif;line-height:1.25}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f5f5f5}.cta{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:8px;text-decoration:none;font-family:-apple-system,Helvetica,Arial,sans-serif;font-weight:600;margin:24px 0}.small{font-size:.85em;color:#666}</style></head><body>
+<h1>Your Supplier Quoted 45 Days. Your Last Five Orders Took 61, 58, 74, 55 and 68.</h1>
+<p>Both numbers are true. The quote is production time under ideal conditions. Your actual lead time includes four clocks: order processing, production, transit, and receiving/inspection. Suppliers quote the second clock. You stock out on the sum of all four.</p>
+<h2>What unmeasured variance costs you</h2>
+<p>If you plan safety stock around the quoted 45 days but reality averages 63 days with wide swings, you get the worst of both worlds: stockouts when a shipment runs late, and excess cash trapped in inventory when you panic-order to compensate. The fix is not "more stock." It is measuring variance and pricing it into the formula.</p>
+<h2>The safety stock formula that uses variance</h2>
+<p>The standard formula, with both demand and lead-time variability:</p>
+<p><strong>Safety stock = Z × √( (average lead time × σ<sub>demand</sub>²) + (average daily demand² × σ<sub>lead time</sub>²) )</strong></p>
+<ul>
+<li><strong>Z</strong> = service-level factor (1.65 for 95%, 2.05 for 98%)</li>
+<li><strong>σ<sub>demand</sub></strong> = standard deviation of daily demand</li>
+<li><strong>σ<sub>lead time</sub></strong> = standard deviation of actual lead time, in days</li>
+</ul>
+<p>And the reorder point:</p>
+<p><strong>Reorder point = (average daily demand × average lead time) + safety stock</strong></p>
+<h2>Worked example</h2>
+<p>Say you sell 100 units a day on average (σ<sub>demand</sub> = 20), and your last orders took 61, 58, 74, 55, 68 days — average 63.2 days, σ<sub>lead time</sub> ≈ 7.6 days. At a 95% service level (Z = 1.65):</p>
+<table>
+<tr><th>Component</th><th>Value</th></tr>
+<tr><td>Lead-time demand variance term</td><td>63.2 × 20² = 25,280</td></tr>
+<tr><td>Demand × lead-time variance term</td><td>100² × 7.6² = 577,600</td></tr>
+<tr><td>Safety stock</td><td>1.65 × √602,880 ≈ <strong>1,281 units</strong></td></tr>
+<tr><td>Reorder point</td><td>100 × 63.2 + 1,281 ≈ <strong>7,601 units</strong></td></tr>
+</table>
+<p>Notice which term dominates: lead-time variance is 96% of the risk. That is why negotiating reliability — or dual-sourcing — often beats negotiating price. Cutting σ<sub>lead time</sub> from 7.6 to 4 days would release roughly 600 units of safety stock without touching your service level.</p>
+<h2>Three rules that make this work in practice</h2>
+<p><strong>Measure actuals, not quotes.</strong> Log order date, ship date, and goods-received date for every PO. Five orders is enough to start; twenty is enough to trust.</p>
+<p><strong>Review quarterly.</strong> Lead times drift with seasons, capacity, and supplier health. A formula fed last year's variance quietly stops protecting you.</p>
+<p><strong>Score suppliers on variance, not just price.</strong> A supplier 3% cheaper with double the lead-time spread can cost more in safety stock than they save you.</p>
+<p>These formulas, the PO tracker, and the supplier scorecard are built into <em>The Global Sourcing &amp; Inventory Control Kit</em> — a 25-page playbook plus three working spreadsheets.</p>
+<a class="cta" href="https://highleap.gumroad.com/l/scm-kit?utm_source=post3&utm_medium=blog&utm_campaign=scm">The Global Sourcing &amp; Inventory Control Kit →</a>
+<p class="small">Educational content, not financial or professional advice. Verify figures against your own situation before acting.</p>
+<p><a href="/blog/">← All articles</a></p></body></html>
