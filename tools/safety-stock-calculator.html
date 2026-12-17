@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Safety Stock Calculator — With Lead-Time Variance</title><meta name="description" content="Free safety stock and reorder point calculator that includes supplier lead-time variability. Enter demand, lead times and service level."><link rel="canonical" href="https://songiknowucan-dotcom.github.io/tools/safety-stock-calculator.html"><meta name="google-adsense-account" content="ca-pub-1669409135982699"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1669409135982699" crossorigin="anonymous"></script><style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px 20px 64px;line-height:1.6;color:#1a1a1a}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}.out{background:#f5f7fa;border-radius:12px;padding:18px;margin-top:20px;font-size:18px}.cta{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:8px;text-decoration:none;font-weight:600;margin:24px 0}.small{font-size:.85em;color:#666}</style></head><body>
+<h1>Safety Stock Calculator</h1>
+<p>Most calculators ignore lead-time variance — the biggest source of stockouts. This one doesn't.</p>
+<label>Average daily demand (units)</label><input id="d" type="number" value="100">
+<label>Std. deviation of daily demand</label><input id="sd" type="number" value="20">
+<label>Average lead time (days)</label><input id="lt" type="number" value="63">
+<label>Std. deviation of lead time (days)</label><input id="slt" type="number" value="7.6" step="0.1">
+<label>Service level (%)</label><input id="sl" type="number" value="95">
+<div class="out" id="out"></div>
+<p>Need the PO tracker, supplier scorecard and the full playbook?</p>
+<a class="cta" href="https://highleap.gumroad.com/l/scm-kit?utm_source=tool&utm_medium=calculator&utm_campaign=scm">The Global Sourcing & Inventory Control Kit →</a>
+<p class="small">Educational illustration. Validate with your own demand and lead-time data.</p>
+<script>
+function z(p){const t=Math.sqrt(-2*Math.log(1-p));return t-(2.515517+0.802853*t+0.010328*t*t)/(1+1.432788*t+0.189269*t*t+0.001308*t*t*t);}
+function calc(){const d=+document.getElementById('d').value||0,sd=+document.getElementById('sd').value||0,lt=+document.getElementById('lt').value||0,slt=+document.getElementById('slt').value||0,sl=Math.min(99.9,Math.max(50,+document.getElementById('sl').value||95))/100;
+const ss=z(sl)*Math.sqrt(lt*sd*sd+d*d*slt*slt),rop=d*lt+ss;
+document.getElementById('out').innerHTML='Safety stock: <strong>'+Math.ceil(ss).toLocaleString()+' units</strong><br>Reorder point: <strong>'+Math.ceil(rop).toLocaleString()+' units</strong>';}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>

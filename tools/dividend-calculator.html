@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dividend Income Calculator — How Much Monthly Income in 10 Years?</title><meta name="description" content="Free dividend income calculator: enter monthly contribution, years, return and yield to see your projected monthly dividend income."><link rel="canonical" href="https://songiknowucan-dotcom.github.io/tools/dividend-calculator.html"><meta name="google-adsense-account" content="ca-pub-1669409135982699"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1669409135982699" crossorigin="anonymous"></script><style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px 20px 64px;line-height:1.6;color:#1a1a1a}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}.out{background:#f5f7fa;border-radius:12px;padding:18px;margin-top:20px;font-size:18px}.cta{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:8px;text-decoration:none;font-weight:600;margin:24px 0}.small{font-size:.85em;color:#666}</style></head><body>
+<h1>Dividend Income Calculator</h1>
+<p>How much monthly dividend income could you build? Adjust the inputs — results update instantly.</p>
+<label>Monthly contribution ($)</label><input id="m" type="number" value="500">
+<label>Years</label><input id="y" type="number" value="10">
+<label>Average annual return (%)</label><input id="r" type="number" value="7" step="0.1">
+<label>Dividend yield at the end (%)</label><input id="dy" type="number" value="4" step="0.1">
+<label>Starting amount ($)</label><input id="s" type="number" value="0">
+<div class="out" id="out"></div>
+<p>Want the full system — account order, portfolio rules, year-by-year plan and worksheets?</p>
+<a class="cta" href="https://highleap.gumroad.com/l/dividend-blueprint?utm_source=tool&utm_medium=calculator&utm_campaign=dividend">The 10-Year Dividend Freedom Blueprint →</a>
+<p class="small">Educational illustration only, not financial advice. Returns and yields are not guaranteed.</p>
+<script>
+const f=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){const m=+document.getElementById('m').value||0,y=+document.getElementById('y').value||0,r=(+document.getElementById('r').value||0)/100/12,dy=(+document.getElementById('dy').value||0)/100,s=+document.getElementById('s').value||0,n=y*12;
+let fv=s*Math.pow(1+r,n)+(r>0?m*(Math.pow(1+r,n)-1)/r:m*n);
+document.getElementById('out').innerHTML='Projected portfolio: <strong>'+f(fv)+'</strong><br>Projected monthly dividend income: <strong>'+f(fv*dy/12)+' / month</strong><br><span class="small">Total contributed: '+f(s+m*n)+'</span>';}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
