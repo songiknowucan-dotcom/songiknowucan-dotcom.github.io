@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Paycheck Budget Calculator — Split Every Paycheck with the 50/30/20 Rule</title><meta name="description" content="Free paycheck budget calculator: enter your take-home pay to split it into needs, wants, savings and debt payoff with the 50/30/20 rule, plus a sinking-fund check."><link rel="canonical" href="https://songiknowucan-dotcom.github.io/tools/paycheck-budget-calculator.html"><meta name="google-adsense-account" content="ca-pub-1669409135982699"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1669409135982699" crossorigin="anonymous"></script><style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px 20px 64px;line-height:1.6;color:#1a1a1a}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}.out{background:#f5f7fa;border-radius:12px;padding:18px;margin-top:20px;font-size:17px}.cta{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:8px;text-decoration:none;font-weight:600;margin:24px 0}.small{font-size:.85em;color:#666}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f5f5f5}</style></head><body>
+<h1>Paycheck Budget Calculator</h1>
+<p>Give every paycheck a job before it disappears. Enter your take-home pay and see the classic 50/30/20 split — needs, wants, and savings/debt — in dollars, per paycheck and per year.</p>
+<label>Take-home pay per paycheck ($)</label><input id="pay" type="number" value="2000">
+<label>Paychecks per year</label><input id="freq" type="number" value="26">
+<label>Needs — rent, bills, groceries, minimum payments (%)</label><input id="needs" type="number" value="50">
+<label>Wants — eating out, subscriptions, fun (%)</label><input id="wants" type="number" value="30">
+<label>Savings &amp; extra debt payoff (%)</label><input id="save" type="number" value="20">
+<label>Irregular costs per year — insurance, gifts, car repairs, holidays ($)</label><input id="irreg" type="number" value="3600">
+<div class="out" id="out"></div>
+<h2>How to use your split</h2>
+<p><strong>1. Move the savings slice first.</strong> On payday, transfer the savings amount to a separate account before spending starts. What never sits in checking rarely gets spent.</p>
+<p><strong>2. Fund irregular costs monthly.</strong> The calculator shows a per-paycheck sinking-fund amount for yearly costs. Set that aside every paycheck and December stops being a credit-card month.</p>
+<p><strong>3. If needs run over 50%, shrink wants before savings.</strong> A 60/20/20 split that you actually keep beats a perfect 50/30/20 you abandon in week two. Read the full walkthrough: <a href="/blog/paycheck-budget-50-30-20.html">The 50/30/20 Paycheck Budget, Step by Step</a>.</p>
+<p>Once the savings slice is automatic, the next question is where it should go. Start with the free one-page sheet:</p>
+<a class="cta" href="https://highleap.gumroad.com/l/dividend-calculator?utm_source=tool&amp;utm_medium=calculator&amp;utm_campaign=paycheck-budget">Free: The 10-Year Dividend Income Calculator →</a>
+<p class="small">Educational illustration only, not financial advice. Percentages are a starting framework, not a guarantee of any outcome.</p>
+<p><a href="/blog/">← All articles &amp; free tools</a></p>
+<script>
+const f=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){const pay=+document.getElementById('pay').value||0,freq=+document.getElementById('freq').value||0,needs=+document.getElementById('needs').value||0,wants=+document.getElementById('wants').value||0,save=+document.getElementById('save').value||0,irreg=+document.getElementById('irreg').value||0;
+const total=needs+wants+save, annual=pay*freq, sink=freq>0?irreg/freq:0;
+let warn=total!==100?'<br><span class="small">Heads up: your percentages add up to '+total+'%, not 100%. Adjust them so every dollar has one job.</span>':'';
+document.getElementById('out').innerHTML='<table><tr><th>Bucket</th><th>Per paycheck</th><th>Per year</th></tr>'
++'<tr><td>Needs ('+needs+'%)</td><td><strong>'+f(pay*needs/100)+'</strong></td><td>'+f(annual*needs/100)+'</td></tr>'
++'<tr><td>Wants ('+wants+'%)</td><td><strong>'+f(pay*wants/100)+'</strong></td><td>'+f(annual*wants/100)+'</td></tr>'
++'<tr><td>Savings &amp; debt ('+save+'%)</td><td><strong>'+f(pay*save/100)+'</strong></td><td>'+f(annual*save/100)+'</td></tr></table>'
++'Sinking fund for irregular costs: <strong>'+f(sink)+' per paycheck</strong> ('+f(irreg/12)+' / month)'+warn;}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
