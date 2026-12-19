@@ -16,4 +16,4 @@ function calc(){const m=+document.getElementById('m').value||0,y=+document.getEl
 let fv=s*Math.pow(1+r,n)+(r>0?m*(Math.pow(1+r,n)-1)/r:m*n);
 document.getElementById('out').innerHTML='Projected portfolio: <strong>'+f(fv)+'</strong><br>Projected monthly dividend income: <strong>'+f(fv*dy/12)+' / month</strong><br><span class="small">Total contributed: '+f(s+m*n)+'</span>';}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
-</script></body></html>
+</script><footer class="small"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy Policy</a></footer></body></html>
